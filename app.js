@@ -33,11 +33,14 @@ let dadosAPI = [{
 function obterDadosId(id){
   return dadosAPI.filter(dados => dados.id === id)
 }
-
-
-
 //Rota principal da API
-app.get('/', (req, res) => {
+app.get('/',(req,res)=>{
+  res.send('API de Cadastro de usuarios')
+})
+
+
+//Rota de usuarios
+app.get('/usuarios', (req, res) => {
   if(dadosAPI){
     res.status(200).send(dadosAPI)
   }else{
@@ -47,14 +50,20 @@ app.get('/', (req, res) => {
 
 
 //Rota post da API 
-app.post('/',(req,res)=>{
-  dadosAPI.push(req.body)
-  res.status(201).send('Dados Recebido')
-})
+app.post('/usuarios', (req, res) => {
+  const { id } = req.body;
+
+  if (dadosAPI.some(item => item.id === id)) {
+    return res.status(400).send('Usuário já está cadastrado');
+  } 
+
+  dadosAPI.push(req.body);
+  res.status(201).send('Dados recebidos com sucesso');
+});
 
 
 // Rota UPDATE da API
-app.put('/:id', (req, res) => {
+app.put('/usuarios/:id', (req, res) => {
   const id = req.params.id;
 
   const index = dadosAPI.findIndex(dados => dados.id === id);
@@ -74,7 +83,7 @@ app.put('/:id', (req, res) => {
 
 
 // Rota DELETE da API
-app.delete('/:id', (req, res) => {
+app.delete('/usuarios/:id', (req, res) => {
   const id = req.params.id;
 
   const index = dadosAPI.findIndex(dados => dados.id === id);
